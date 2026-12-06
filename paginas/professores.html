@@ -25,14 +25,49 @@
         </nav>
     </header>
     <main>
-        <section class="hero"><p class="eyebrow">Corpo docente</p><h1>Professores</h1></section>
+        <section class="hero">
+            <p class="eyebrow">Campus Guarulhos</p>
+            <h1>Corpo docente</h1>
+            <p>Consulte os docentes e suas titulações.</p>
+        </section>
         <section class="conteudo">
-            <article class="card"><h2>Lucineide Pimenta</h2><p>Professora da disciplina de Desenvolvimento Front-End.</p></article>
-            <article class="card"><h2>Área Acadêmica</h2><p>Os docentes do campus atuam nas áreas de computação, engenharia, matemática e formação tecnológica.</p></article>
-            <article class="card"><h2>Atendimento</h2><p>Consulte o cronograma oficial do campus para horários de atendimento e contatos institucionais.</p></article>
+            <article class="card card-largura">
+                <div class="docentes-cabecalho">
+                    <div>
+                        <h2>Professores do campus</h2>
+                        <p>Pesquise pelo nome ou filtre pela titulação.</p>
+                    </div>
+                    <a class="botao docentes-fonte" href="https://gru.ifsp.edu.br/docentes-hor%C3%A1rios.html" target="_blank" rel="noopener noreferrer">
+                        Consultar página oficial
+                    </a>
+                </div>
+                <div class="docentes-filtros">
+                    <div class="campo">
+                        <label for="busca-docente">Buscar professor</label>
+                        <input id="busca-docente" type="search" placeholder="Digite o nome do docente">
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-titulacao">Filtrar por titulação</label>
+                        <select id="filtro-titulacao">
+                            <option value="">Todas as titulações</option>
+                            <option value="Doutor">Doutorado</option>
+                            <option value="Mestre">Mestrado</option>
+                            <option value="Especialista">Especialização</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="resultado-docentes" class="docentes-contagem" role="status" aria-live="polite"></p>
+                <ul id="lista-docentes" class="lista-docentes" aria-label="Lista de professores"></ul>
+                <p class="docentes-nota">
+                    Lista baseada na página oficial do IFSP Campus Guarulhos, atualizada pelo campus em 29 de maio de 2026.
+                    Consulte a <a href="https://gru.ifsp.edu.br/docentes-hor%C3%A1rios.html" target="_blank" rel="noopener noreferrer">fonte oficial</a>
+                    para confirmar informações e acessar os currículos.
+                </p>
+            </article>
         </section>
     </main>
     <footer><p>IFSP Connect — Campus Guarulhos</p></footer>
     <script src="js/main.js"></script>
+    <script src="js/professores.js"></script>
 </body>
 </html>

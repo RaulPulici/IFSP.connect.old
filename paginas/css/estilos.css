@@ -353,6 +353,115 @@ tbody tr:nth-child(even) {
     color: var(--verde-escuro);
 }
 
+.docentes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.docentes-cabecalho h2,
+.docentes-cabecalho p {
+    margin-bottom: 4px;
+}
+
+.docentes-fonte {
+    flex-shrink: 0;
+}
+
+.docentes-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 12px;
+}
+
+.docentes-contagem {
+    color: var(--cinza);
+    font-size: 0.92rem;
+}
+
+.lista-docentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docente-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 84px;
+    padding: 14px 16px;
+    background: #f7faf8;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.docente-nome {
+    font-weight: 700;
+}
+
+.docente-titulacao {
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+.docentes-nota {
+    margin-top: 24px !important;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+.docentes-nota a {
+    color: var(--verde-escuro);
+}
+
+.cursos-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cursos-cabecalho h2,
+.cursos-cabecalho p {
+    margin-bottom: 4px;
+}
+
+.cursos-fonte {
+    flex-shrink: 0;
+}
+
+.cursos-filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 12px;
+}
+
+.cursos-contagem {
+    color: var(--cinza);
+    font-size: 0.92rem;
+}
+
+.cursos-nota {
+    margin-top: 20px !important;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+.cursos-nota a {
+    color: var(--verde-escuro);
+}
+
 footer {
     padding: 18px 20px;
     color: #eef7f1;
@@ -382,6 +491,10 @@ footer p {
         font: inherit;
         font-weight: 800;
         cursor: pointer;
+    }
+
+    .cursos-filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     nav {
@@ -430,6 +543,24 @@ footer p {
     }
 
     .dados div {
+        grid-template-columns: 1fr;
+    }
+
+    .docentes-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .docentes-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .cursos-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cursos-filtros {
         grid-template-columns: 1fr;
     }
 }

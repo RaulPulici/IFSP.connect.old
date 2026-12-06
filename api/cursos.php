@@ -17,7 +17,8 @@ try {
         'sucesso' => true,
         'dados' => $cursos,
     ], JSON_UNESCAPED_UNICODE);
-} catch (Throwable $erro) {
+} catch (PDOException $erro) {
+    error_log($erro->getMessage());
     http_response_code(500);
     echo json_encode([
         'sucesso' => false,

@@ -26,36 +26,62 @@
     </header>
 
     <main>
-        <section class="hero"><p class="eyebrow">Campus Guarulhos</p><h1>Cursos</h1></section>
+        <section class="hero">
+            <p class="eyebrow">Instituto Federal de São Paulo</p>
+            <h1>Cursos</h1>
+            <p>Explore os cursos oferecidos nos campi do IFSP.</p>
+        </section>
         <section class="conteudo">
-            <article class="card">
-                <p class="eyebrow">Graduação</p>
-                <h2>Engenharia da Computação</h2>
-                <p>Formação voltada ao desenvolvimento integrado de hardware, software e sistemas computacionais.</p>
-            </article>
-            <article class="card">
-                <p class="eyebrow">Graduação</p>
-                <h2>Análise e Desenvolvimento de Sistemas</h2>
-                <p>Curso voltado à análise, desenvolvimento e manutenção de sistemas e aplicações.</p>
-            </article>
-            <article class="card">
-                <p class="eyebrow">Licenciatura</p>
-                <h2>Licenciatura em Matemática</h2>
-                <p>Formação para atuar no ensino de Matemática com base científica e pedagógica.</p>
-            </article>
             <article class="card card-largura">
-                <h2>Tabela de Cursos</h2>
+                <div class="cursos-cabecalho">
+                    <div>
+                        <h2>Catálogo de cursos do IFSP</h2>
+                        <p>Pesquise por curso, nível ou campus e use os filtros para refinar a lista.</p>
+                    </div>
+                    <a class="botao cursos-fonte" href="https://ifsp.edu.br/cursos" target="_blank" rel="noopener noreferrer">
+                        Catálogo oficial do IFSP
+                    </a>
+                </div>
+                <div class="cursos-filtros">
+                    <div class="campo">
+                        <label for="busca-cursos">Buscar curso</label>
+                        <input id="busca-cursos" type="search" placeholder="Digite o nome do curso, nível ou campus">
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-nivel">Filtrar por nível</label>
+                        <select id="filtro-nivel">
+                            <option value="">Todos os níveis</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-campus">Filtrar por campus</label>
+                        <select id="filtro-campus">
+                            <option value="">Todos os campi</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="resultado-cursos" class="cursos-contagem" role="status" aria-live="polite">Carregando catálogo...</p>
                 <div class="tabela-wrapper">
                     <table>
-                        <thead><tr><th scope="col">Sigla</th><th scope="col">Curso</th><th scope="col">Carga horária</th><th scope="col">Modalidade</th><th scope="col">Turno</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th scope="col">Curso</th>
+                                <th scope="col">Nível</th>
+                                <th scope="col">Duração e período</th>
+                                <th scope="col">Vagas</th>
+                                <th scope="col">Campi</th>
+                            </tr>
+                        </thead>
                         <tbody id="lista-cursos">
-                            <tr><td>ECO</td><td>Engenharia da Computação</td><td>5 anos</td><td>Presencial</td><td>Vespertino</td></tr>
-                            <tr><td>ECA</td><td>Engenharia de Controle e Automação</td><td>5 anos</td><td>Presencial</td><td>Vespertino</td></tr>
-                            <tr><td>MAT</td><td>Licenciatura em Matemática</td><td>3 anos</td><td>Presencial</td><td>Noturno</td></tr>
-                            <tr><td>ADS</td><td>Análise e Desenvolvimento de Sistemas</td><td>3 anos</td><td>Presencial</td><td>Vespertino e Matutino</td></tr>
+                            <tr><td colspan="5">Carregando catálogo...</td></tr>
                         </tbody>
                     </table>
                 </div>
+                <p class="cursos-nota">
+                    Catálogo transcrito do conteúdo fornecido da
+                    <a href="https://ifsp.edu.br/cursos" target="_blank" rel="noopener noreferrer">página oficial de cursos do IFSP</a>.
+                    As informações podem mudar; confirme vagas, turnos e ofertas diretamente na fonte oficial.
+                </p>
             </article>
         </section>
     </main>

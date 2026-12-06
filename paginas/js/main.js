@@ -88,33 +88,96 @@ if (selectCurso) {
 const listaCursos = document.querySelector("#lista-cursos");
 
 if (listaCursos) {
-    fetch("../api/cursos.php")
+    const buscaCursos = document.querySelector("#busca-cursos");
+    const filtroNivel = document.querySelector("#filtro-nivel");
+    const filtroCampus = document.querySelector("#filtro-campus");
+    const resultadoCursos = document.querySelector("#resultado-cursos");
+
+    fetch("data/cursos-ifsp.json")
         .then((resposta) => resposta.json())
         .then((respostaJson) => {
-            if (!respostaJson.sucesso) {
-                throw new Error(respostaJson.mensagem);
+            if (!Array.isArray(respostaJson.cursos)) {
+                throw new Error("O arquivo do catálogo possui um formato inválido.");
             }
 
-            listaCursos.replaceChildren();
+            const cursos = respostaJson.cursos;
+            const normalizar = (texto) => texto
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLocaleLowerCase("pt-BR");
 
-            respostaJson.dados.forEach((curso) => {
-                const linha = document.createElement("tr");
-                [
-                    curso.sigla,
-                    curso.nome,
-                    curso.carga_horaria,
-                    curso.modalidade,
-                    curso.turno
-                ].forEach((valor) => {
-                    const celula = document.createElement("td");
-                    celula.textContent = valor;
-                    linha.appendChild(celula);
+            if (filtroNivel) {
+                const niveis = [...new Set(cursos.map((curso) => curso.nivel))]
+                    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+                niveis.forEach((nivel) => filtroNivel.add(new Option(nivel, nivel)));
+            }
+
+            if (filtroCampus) {
+                const campi = [...new Set(cursos.flatMap((curso) => curso.campi))]
+                    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+                campi.forEach((campus) => filtroCampus.add(new Option(campus, campus)));
+            }
+
+            const renderizarCursos = () => {
+                const termo = normalizar(buscaCursos ? buscaCursos.value.trim() : "");
+                const nivelSelecionado = filtroNivel ? filtroNivel.value : "";
+                const campusSelecionado = filtroCampus ? filtroCampus.value : "";
+                const filtrados = cursos.filter((curso) => {
+                    const correspondeAoTexto = normalizar(
+                        `${curso.nome} ${curso.nivel} ${curso.duracao} ${curso.campi.join(" ")}`
+                    ).includes(termo);
+                    const correspondeAoNivel = !nivelSelecionado || curso.nivel === nivelSelecionado;
+                    const correspondeAoCampus = !campusSelecionado || curso.campi.includes(campusSelecionado);
+
+                    return correspondeAoTexto && correspondeAoNivel && correspondeAoCampus;
                 });
-                listaCursos.appendChild(linha);
-            });
+
+                listaCursos.replaceChildren();
+                filtrados.forEach((curso) => {
+                    const linha = document.createElement("tr");
+                    [
+                        curso.nome,
+                        curso.nivel,
+                        curso.duracao,
+                        curso.vagas === null ? "Não informado" : String(curso.vagas),
+                        curso.campi.join(", ")
+                    ].forEach((valor) => {
+                        const celula = document.createElement("td");
+                        celula.textContent = valor;
+                        linha.appendChild(celula);
+                    });
+                    listaCursos.appendChild(linha);
+                });
+
+                if (filtrados.length === 0) {
+                    const linha = document.createElement("tr");
+                    const celula = document.createElement("td");
+                    celula.colSpan = 5;
+                    celula.textContent = "Nenhum curso corresponde aos filtros selecionados.";
+                    linha.appendChild(celula);
+                    listaCursos.appendChild(linha);
+                }
+
+                if (resultadoCursos) {
+                    resultadoCursos.textContent = `${filtrados.length} de ${cursos.length} cursos encontrados.`;
+                }
+            };
+
+            buscaCursos?.addEventListener("input", renderizarCursos);
+            filtroNivel?.addEventListener("change", renderizarCursos);
+            filtroCampus?.addEventListener("change", renderizarCursos);
+            renderizarCursos();
         })
         .catch((erro) => {
-            listaCursos.innerHTML = `<tr><td colspan="5">Não foi possível carregar os cursos: ${erro.message}</td></tr>`;
+            const linha = document.createElement("tr");
+            const celula = document.createElement("td");
+            celula.colSpan = 5;
+            celula.textContent = `Não foi possível carregar os cursos: ${erro.message}`;
+            linha.appendChild(celula);
+            listaCursos.replaceChildren(linha);
+            if (resultadoCursos) {
+                resultadoCursos.textContent = "O catálogo local está indisponível.";
+            }
         });
 }
 
@@ -156,8 +219,9 @@ if (formLogin && resultadoLogin) {
 }
 
 const loginLink = document.querySelector(".login-link");
+const servidorWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
 
-if (loginLink && !formLogin) {
+if (loginLink && !formLogin && servidorWeb) {
     fetch(new URL("sessao.php", apiBase))
         .then((resposta) => {
             if (!resposta.ok) {
@@ -189,7 +253,9 @@ if (loginLink && !formLogin) {
 
                     window.location.reload();
                 } catch (erro) {
-                    loginLink.textContent = "Tentar sair novamente";
+                    loginLink.textContent = "Falha ao sair. Tente novamente.";
+                    loginLink.title = erro.message;
+                    loginLink.setAttribute("aria-label", erro.message);
                     loginLink.href = "#sair";
                 }
             });
