@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursos | IFSP Connect</title>
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <a class="marca" href="../IFSPconnect-1.html">IFSP <span>Connect</span></a>
+        <a class="login-link" href="../login.html">Entrar</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+        <nav aria-label="Navegação principal">
+            <ul id="menu-principal" class="menu">
+                <li><a href="../IFSPconnect-1.html">Home</a></li>
+                <li><a class="ativo" href="cursos.html">Cursos</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="professores.html">Professores</a></li>
+                <li><a href="projeto.html">Projeto Integrador</a></li>
+                <li><a href="contatos.html">Contato</a></li>
+                <li><a href="https://gru.ifsp.edu.br/" target="_blank" rel="noopener noreferrer">Site do Campus</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero"><p class="eyebrow">Campus Guarulhos</p><h1>Cursos</h1></section>
+        <section class="conteudo">
+            <article class="card">
+                <p class="eyebrow">Graduação</p>
+                <h2>Engenharia da Computação</h2>
+                <p>Formação voltada ao desenvolvimento integrado de hardware, software e sistemas computacionais.</p>
+            </article>
+            <article class="card">
+                <p class="eyebrow">Graduação</p>
+                <h2>Análise e Desenvolvimento de Sistemas</h2>
+                <p>Curso voltado à análise, desenvolvimento e manutenção de sistemas e aplicações.</p>
+            </article>
+            <article class="card">
+                <p class="eyebrow">Licenciatura</p>
+                <h2>Licenciatura em Matemática</h2>
+                <p>Formação para atuar no ensino de Matemática com base científica e pedagógica.</p>
+            </article>
+            <article class="card card-largura">
+                <h2>Tabela de Cursos</h2>
+                <div class="tabela-wrapper">
+                    <table>
+                        <thead><tr><th scope="col">Sigla</th><th scope="col">Curso</th><th scope="col">Carga horária</th><th scope="col">Modalidade</th><th scope="col">Turno</th></tr></thead>
+                        <tbody id="lista-cursos">
+                            <tr><td>ECO</td><td>Engenharia da Computação</td><td>5 anos</td><td>Presencial</td><td>Vespertino</td></tr>
+                            <tr><td>ECA</td><td>Engenharia de Controle e Automação</td><td>5 anos</td><td>Presencial</td><td>Vespertino</td></tr>
+                            <tr><td>MAT</td><td>Licenciatura em Matemática</td><td>3 anos</td><td>Presencial</td><td>Noturno</td></tr>
+                            <tr><td>ADS</td><td>Análise e Desenvolvimento de Sistemas</td><td>3 anos</td><td>Presencial</td><td>Vespertino e Matutino</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer><p>IFSP Connect — Campus Guarulhos</p></footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

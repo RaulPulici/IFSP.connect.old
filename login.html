@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | IFSP Connect</title>
+    <link rel="icon" type="image/png" href="paginas/imagens/favicon.png">
+    <link rel="stylesheet" href="paginas/css/estilos.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <a class="marca" href="IFSPconnect-1.html">IFSP <span>Connect</span></a>
+        <a class="login-link ativo" href="login.html" aria-current="page">Entrar</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            Menu
+        </button>
+        <nav aria-label="Navegação principal">
+            <ul id="menu-principal" class="menu">
+                <li><a href="IFSPconnect-1.html">Home</a></li>
+                <li><a href="paginas/cursos.html">Cursos</a></li>
+                <li><a href="paginas/eventos.html">Eventos</a></li>
+                <li><a href="paginas/professores.html">Professores</a></li>
+                <li><a href="paginas/projeto.html">Projeto Integrador</a></li>
+                <li><a href="paginas/contatos.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">Área do estudante</p>
+            <h1>Entrar na sua conta</h1>
+            <p>Acesse sua conta IFSP Connect com usuário e senha.</p>
+        </section>
+        <section class="conteudo login-conteudo">
+            <article class="card login-card">
+                <h2>Login</h2>
+                <form id="form-login" class="formulario-login">
+                    <div class="campo">
+                        <label for="usuario">Usuário</label>
+                        <input id="usuario" name="usuario" type="text" autocomplete="username" minlength="3" maxlength="50" required>
+                    </div>
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="botao" type="submit">Entrar</button>
+                    <p id="resultado-login" class="resultado" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+    </main>
+    <footer><p>IFSP Connect — Campus Guarulhos</p></footer>
+    <script src="paginas/js/main.js"></script>
+</body>
+</html>
