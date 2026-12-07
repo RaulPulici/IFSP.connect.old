@@ -90,6 +90,51 @@ body {
     width: 100%;
 }
 
+.acessos-institucionais {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+}
+
+.acessos-institucionais h3 {
+    margin: 0 0 4px;
+    color: var(--verde-escuro);
+    font-size: 1.05rem;
+}
+
+.acessos-institucionais > p {
+    margin: 0 0 12px;
+    color: var(--cinza);
+}
+
+.links-sistemas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-sistema {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 12px;
+    color: var(--verde-escuro);
+    background: var(--verde-claro);
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-sistema:hover,
+.link-sistema:focus-visible {
+    color: var(--branco);
+    background: var(--verde-escuro);
+}
+
 .menu-toggle {
     display: none;
 }
@@ -151,6 +196,12 @@ main {
     margin: 4px 0;
 }
 
+.hero-acao {
+    display: inline-flex;
+    margin-top: 18px;
+    text-decoration: none;
+}
+
 .eyebrow {
     color: var(--verde);
     font-size: 0.82rem;
@@ -209,6 +260,12 @@ main {
     display: flex;
     flex-direction: column;
     gap: 6px;
+}
+
+.ajuda-campo {
+    margin: 0;
+    color: var(--cinza);
+    font-size: 0.88rem;
 }
 
 .campo-largura,
@@ -528,6 +585,10 @@ footer p {
     }
 
     .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .links-sistemas {
         grid-template-columns: 1fr;
     }
 

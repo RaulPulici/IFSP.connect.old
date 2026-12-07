@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="stylesheet" href="css/css.css">
+    <link rel="icon" type="image/png" href="imagens/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/script.js" defer></script>
+    <title>Sensor de Iluminância</title>
+</head>
+
+<body>
+    <header class="header">
+        <section class="comeco">
+            <a href="#" class="logo">
+                <img src="imagens/logo.png" alt="logo" width="50px">
+            </a>
+
+            <nav class="navbar">
+                <a href="../index.html">Início</a>
+                <a href="#Materiais">Materiais</a>
+                <a href="#montagem">Informações Adicionais</a>
+                <a href="#monitoramento">Monitoramento</a>
+                <a href="paginas2/sobre.html">Sobre o Projeto</a>
+            </nav>
+        </section>
+    </header>
+
+    <div class="home-container">
+        <section id="#">
+            <div class="content">
+                <div class="text-content">
+                    <h3>SENSOR DE ILUMINÂNCIA</h3>
+                    <p>O sensor de iluminância é um dispositivo que mede a intensidade da luz em um determinado
+                        ambiente. Ele é amplamente utilizado em sistemas de automação residencial, iluminação
+                        inteligente e monitoramento ambiental. Com base nas medições do sensor, é possível ajustar
+                        automaticamente a iluminação de acordo com as condições de luz natural, proporcionando economia
+                        de energia e conforto visual.</p>
+                </div>
+                <img src="imagens/ldr.webp" alt="Imagem do Sensor de Iluminância" width="700px">
+            </div>
+        </section>
+    </div>
+        <div class="titulo" id="Materiais">
+            <h3>Materiais</h3>
+        </div>
+    <section class="materiais">
+
+        <div class="bloco-materiais">
+            <a href="../Projeto Integrador/paginas/arduino.html" class="card-link">
+                <div class="materiais-container">
+                    <div class="materiais-card">
+                        <img src="imagens/arduino.jpg" alt="ldr">
+                        <div class="materiais-titulo">
+                            <h3><strong>Arduino</strong></h3>
+                            <p>Responsável pela conersa entre o aparelho e o computador.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="../Projeto Integrador/paginas/divisor-de-tensoes.html" class="card-link">
+                    <div class="materiais-container">
+                        <div class="materiais-card">
+                            <img src="imagens/divisor-de-tensoes.jpg" alt="ldr">
+                            <div class="materiais-titulo">
+                                <h3><strong>Divisor de tensões</strong></h3>
+                                <p>Serve para gerar uma tensão de saída menor e proporcional à tensão de entrada em um
+                                    circuito.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="../Projeto Integrador/paginas/equacoes.html" class="card-link">
+                        <div class="materiais-container">
+                            <div class="materiais-card">
+                                <img src="imagens/equacoes.jpg" alt="ldr">
+                                <div class="materiais-titulo">
+                                    <h3><strong>Equações</strong></h3>
+                                    <p>Cálculo usado para a produção do aparelho.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="../Projeto Integrador/paginas/ldr.html" class="card-link">
+                            <div class="materiais-container">
+                                <div class="materiais-card">
+                                    <img src="imagens/ldr.jpg" alt="ldr">
+                                    <div class="materiais-titulo">
+                                        <h3><strong>LDR</strong></h3>
+                                        <p>LDR (sigla em inglês para Light Dependent Resistor), é um componente eletrônico passivo que
+                                            atua como um resistor variável sensível à luz.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="../Projeto Integrador/paginas/montagem.html" class="card-link">
+                                <div class="materiais-container">
+                                    <div class="materiais-card">
+                                        <img src="imagens/montagem.jpg" alt="ldr">
+                                        <div class="materiais-titulo">
+                                            <h3><strong>Método de Montagem</strong></h3>
+                                            <p>Produção do aparelho.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="../Projeto Integrador/paginas/programacao.html" class="card-link">
+                                    <div class="materiais-container">
+                                        <div class="materiais-card">
+                                            <img src="imagens/programacao.jpg" alt="ldr">
+                                            <div class="materiais-titulo">
+                                                <h3><strong>Programação</strong></h3>
+                                                <p>Programação do Arduino.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+        </div>
+    </section>
+
+    <section class="montagem" id="montagem">
+        <div class="titulo">
+            <h3>Informações Adicionais</h3>
+        </div>
+        <div class="cards-container">
+            <a href="documentos/Relatório.pdf" class="card">
+                <span class="card-icon">📝</span>
+                <h3>Documentação</h3>
+                <p>Acesse a documentação completa do projeto.</p>
+            </a>
+        </div>
+    </section>
+    <hr>
+
+    <h2 class="titulo" id="monitoramento">Monitoramento</h2>
+
+
+    <div class="monitoramento-container">
+        <div class="estado">
+            <h2>Estado do dispositivo</h2>
+            <p><span id="estado">Aguardando conexão...</span></p>
+        </div>
+
+        <div class="monitoramento-card">
+            <h2>Iluminância</h2>
+            <p>
+                <span id="valorApresentado">--</span>
+                <span class="unidade">lx</span>
+            </p>
+            <p>Valor medido pelo sensor</p>
+        </div>
+
+        <div class="monitoramento-card">
+            <h2>Informações técnicas</h2>
+
+            <p>Resistor utilizado: <span id="resistor"></span></p>
+
+            <p>Valor mínimo do Slider:
+                <span id="valorMinimo"></span>
+            </p>
+
+            <p>Valor máximo do Slider:
+                <span id="valorMaximo"></span>
+            </p>
+
+            <p>Valor usado para calibragem:
+                <span id="valorCalibrado"></span>
+            </p>
+        </div>
+
+        <div class="monitoramento-card-botoes">
+            <button id="conectarArduino">Conectar ao Arduino</button><br>
+            <button id="calibrar" disabled>Calibrar para a sala</button><br>
+            <input type="range" id="slider" min="0" max="0" value="0" disabled>
+        </div>
+
+    </div>
+    </div>
+    </div>
+
+    <!--Efeito de "flashbang" e "underwater"-->
+    <div id="mascara"></div>
+
+    <footer class="rodape">
+        <div class="bloco-rodape">
+            <h6>Em caso de dúvidas, entre em contato.</h6>
+            <a href="mailto:caio.vanine@aluno.ifsp.edu.br">caio.vanine@aluno.ifsp.edu.br</a>
+            <a href="mailto:castro.lopes@aluno.ifsp.du.br">castro.lopes@aluno.ifsp.du.br</a>
+            <a href="mailto:elizabeth.fonseca@aluno.ifsp.du.br">elizabeth.fonseca@aluno.ifsp.du.br</a>
+            <a href="mailto:martin.raul@aluno.ifsp.edu.br">martin.raul@aluno.ifsp.edu.br</a>
+            <a href="mailto:n.vanesio@aluno.ifsp.edu.br">n.vanesio@aluno.ifsp.edu.br</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

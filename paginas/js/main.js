@@ -39,7 +39,7 @@ if (formulario && resultado) {
         resultado.textContent = "Salvando cadastro...";
 
         try {
-            const resposta = await fetch("api/cadastros.php", {
+            const resposta = await fetch(new URL("cadastros.php", apiBase), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(conteudo)
@@ -59,30 +59,42 @@ if (formulario && resultado) {
 }
 
 const selectCurso = document.querySelector("#curso");
+const estadoCursos = document.querySelector("#estado-cursos");
 
 if (selectCurso) {
-    fetch("api/cursos.php")
-        .then((resposta) => resposta.json())
-        .then((respostaJson) => {
-            if (!respostaJson.sucesso) {
-                throw new Error(respostaJson.mensagem);
-            }
+    const servidorWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
 
-            selectCurso.replaceChildren(
-                new Option("Selecione um curso", "")
-            );
+    if (!servidorWeb) {
+        if (estadoCursos) {
+            estadoCursos.textContent = "Inicie o projeto em um servidor PHP conectado ao MySQL para carregar os cursos.";
+        }
+    } else {
+        fetch(new URL("cursos.php", apiBase))
+            .then((resposta) => resposta.json())
+            .then((respostaJson) => {
+                if (!respostaJson.sucesso) {
+                    throw new Error(respostaJson.mensagem);
+                }
 
-            respostaJson.dados.forEach((curso) => {
-                selectCurso.add(
-                    new Option(`${curso.sigla} - ${curso.nome}`, String(curso.id))
+                selectCurso.replaceChildren(
+                    new Option("Selecione um curso", "")
                 );
+
+                respostaJson.dados.forEach((curso) => {
+                    selectCurso.add(
+                        new Option(`${curso.sigla} - ${curso.nome}`, String(curso.id))
+                    );
+                });
+                if (estadoCursos) {
+                    estadoCursos.textContent = `${respostaJson.dados.length} cursos disponíveis.`;
+                }
+            })
+            .catch((erro) => {
+                if (estadoCursos) {
+                    estadoCursos.textContent = `Não foi possível carregar os cursos: ${erro.message}`;
+                }
             });
-        })
-        .catch((erro) => {
-            if (resultado) {
-                resultado.textContent = `Não foi possível carregar os cursos: ${erro.message}`;
-            }
-        });
+    }
 }
 
 const listaCursos = document.querySelector("#lista-cursos");
@@ -93,10 +105,9 @@ if (listaCursos) {
     const filtroCampus = document.querySelector("#filtro-campus");
     const resultadoCursos = document.querySelector("#resultado-cursos");
 
-    fetch("data/cursos-ifsp.json")
-        .then((resposta) => resposta.json())
+    Promise.resolve(window.IFSP_CATALOGO)
         .then((respostaJson) => {
-            if (!Array.isArray(respostaJson.cursos)) {
+            if (!respostaJson || !Array.isArray(respostaJson.cursos)) {
                 throw new Error("O arquivo do catálogo possui um formato inválido.");
             }
 
@@ -211,7 +222,7 @@ if (formLogin && resultadoLogin) {
                 throw new Error(respostaJson.mensagem || "Não foi possível entrar.");
             }
 
-            window.location.assign("IFSPconnect-1.html");
+            window.location.assign(new URL("index.html", window.location.href));
         } catch (erro) {
             resultadoLogin.textContent = erro.message;
         }

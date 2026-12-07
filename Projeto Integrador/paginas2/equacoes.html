@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="stylesheet" href="../css/css.css">
+    <link rel="icon" type="image/png" href="../imagens/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor de Iluminância</title>
+</head>
+
+<body>
+    <header class="header">
+        <section class="comeco">
+            <a href="#" class="logo">
+                <img src="../imagens/logo.png" alt="logo" width="50px">
+            </a>
+
+            <nav class="navbar">
+                <a href="http://127.0.0.1:5500/IFSP-Connect/ifsp.html">Início</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Materiais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Informações
+                    Adicionais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Monitoramento</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/sobre.html">Sobre o Projeto</a>
+            </nav>
+        </section>
+
+    </header>
+    <main class="conteudo-principal">
+        <h2 class="titulo">Equações</h2>
+        <div class="texto-explicativo">
+            <p>Para converter o sinal recebido de tensão (volts) para iluminância (lux), foi necessário criar uma
+                fórmula de conversão usando outras equações como base, sendo elas a fórmula do divisor de tensão e a
+                fórmula do LDR, sendo a última uma aproximação exponencial do comportamento da resistência deste tipo de
+                componente que, não necessariamente, vai representá-la com exatidão.</p>
+
+            <h3 class="subtitulo">FÓRMULA DO LDR</h3>
+            <hr>
+
+            <p>A equação geral utilizada para descrever o comportamento da resistência em um LDR em função da
+                iluminância que o atinge é calculada por:</p>
+
+            <div class="container-imagem">
+                <img src="../imagens/anexo1.jpeg" alt="Fórmula geral do LDR">
+            </div>
+
+            <p>Sendo "k" o coeficiente inicial de um LDR, "E" a quantidade de iluminância diretamente no LDR e "&gamma;"
+                o expoente específico do LDR. Para se descobrir k e &gamma;, é necessário utilizar a datasheet (folha de
+                informações) do LDR escolhido. No caso deste projeto, foi utilizado um resistor de modelo GL5528.</p>
+
+            <p> O &gamma; pode ser encontrado diretamente no datasheet, mas, caso seja necessário calculá-lo, é possível
+                fazê-lo usando um sistema de equações e logaritmos. Para tal, são usados dois referenciais: um para uma
+                iluminância mais baixa, outro para uma iluminância mais alta, juntamente da resistência do LDR em cada
+                uma delas.</p>
+
+            <p>Usualmente, se utilizam os referenciais de 10 lux e 100 lux, que também estão disponíveis no datasheet,
+                juntamente de suas resistências. Caso não estejam, recomenda-se usar um luxômetro para auxiliar a
+                escolher as medidas exatas de iluminância, e um multímetro para descobrir a resistência do LDR em cada
+                uma delas. Após isso, pode-se montar um sistema de equações com estas informações. Ao resolvê-lo em
+                função de &gamma;, descobre-se seu valor. Segue a resolução, onde E1 e E2 são iluminâncias de base
+                genéricas:</p>
+
+            <div class="imagem-maior">
+                <img src="../imagens/anexo2.jpeg" alt="Resolução do sistema para encontrar gama">
+            </div>
+
+            <p>Veja que, sendo E1 = 10 e E2 = 100, log(E2/E1) = log(100/10), o que é a mesma coisa que log(10), ou seja,
+                caso os referenciais escolhidos forem, de fato, estes, a expressão pode ser simplificada
+                para:</p>
+
+            <div class="container-imagem">
+                <img src="../imagens/anexo3.jpeg" alt="Expressão simplificada">
+            </div>
+
+            <p>Já o k pode ser calculado simplesmente pela substituição das variáveis encontradas na fórmula base. Sendo
+                assim:</p>
+
+            <div class="container-imagem">
+                <img src="../imagens/anexo4.jpeg" alt="Cálculo do coeficiente k">
+            </div>
+
+            <p>Note que, na maioria dos LDRs, a resistência em função da iluminância não é dada de modo linear com
+                valores únicos, e sim como uma faixa aproximada. No GL5528, por exemplo, a resistência em 10 lux varia
+                de 10k ohms a 20k ohms. Para lidar com esta limitação, este projeto utilizou uma média entre os valores
+                encontrados nos limites de cada faixa. Os coeficientes calculados para este modelo foram: &gamma; = 0.6,
+                k = 60000.</p>
+
+            <h3 class="subtitulo">FÓRMULA DE CONVERSÃO</h3>
+
+            <p>Para calcular a tensão sendo enviada para o arduino, foi utilizada a equação básica de um divisor de
+                tensão já apresentada previamente, sendo ela:</p>
+
+            <div class="container-imagem">
+                <img src="../imagens/anexo5.jpeg" alt="Fórmula do divisor de tensão">
+            </div>
+
+            <p>Com isto, são feitas as substituições de variáveis: Vout representa o valor que chega na entrada
+                analógica A0, portanto, será chamada de VA; Vin representa a tensão da fonte, portanto, será chamada de
+                VF; R2 representa o resistor auxiliar no sistema, portanto, RA; Por fim, R1 representa o LDR, portanto,
+                Rldr. Sendo assim, temos:</p>
+
+            <div class="container-imagem">
+                <img src="../imagens/anexo6.jpeg" alt="Substituição de variáveis">
+            </div>
+
+            <p>Para conseguir a fórmula de conversão de tensão para iluminância, substitui-se Rldr por sua equivalência,
+                e, depois, manipula-se a expressão algebricamente para, enfim, conseguir E em função de VA:</p>
+
+            <div class="imagem-maior">
+                <img src="../imagens/anexo7.jpeg" alt="Fórmula final de conversão" width="500px">
+            </div>
+
+
+            <p>E esta é, finalmente, a expressão da iluminância em função da tensão.</p>
+
+            <h3 class="subtitulo">Gráficos</h3>
+
+            <p>Resistência no LDR por iluminância</p>
+
+            <div class="imagem-maior"><img src="../imagens/grafico1.jpeg"></div>
+
+            <p>Iluminância por tensão no resistor auxiliar</p>
+
+            <div class="imagem-maior"><img src="../imagens/grafico2.jpeg"></div>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="bloco-rodape">
+            <h6>Em caso de dúvidas, entre em contato.</h6>
+            <a href="mailto:caio.vanine@aluno.ifsp.edu.br">caio.vanine@aluno.ifsp.edu.br</a>
+            <a href="mailto:castro.lopes@aluno.ifsp.du.br">castro.lopes@aluno.ifsp.du.br</a>
+            <a href="mailto:elizabeth.fonseca@aluno.ifsp.du.br">elizabeth.fonseca@aluno.ifsp.du.br</a>
+            <a href="mailto:martin.raul@aluno.ifsp.edu.br">martin.raul@aluno.ifsp.edu.br</a>
+            <a href="mailto:n.vanesio@aluno.ifsp.edu.br">n.vanesio@aluno.ifsp.edu.br</a>
+        </div>
+    </footer>
+</body>

@@ -1,4 +1,4 @@
-{
+﻿window.IFSP_CATALOGO = {
     "fonte":  "https://ifsp.edu.br/cursos",
     "totalInformado":  182,
     "cursos":  [
@@ -1851,4 +1851,4 @@
                                  ]
                    }
                ]
-}
+};

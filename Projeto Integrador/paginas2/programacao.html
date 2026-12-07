@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="stylesheet" href="../css/css.css">
+    <link rel="icon" type="image/png" href="../imagens/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor de Iluminância</title>
+</head>
+
+<body>
+    <header class="header">
+        <section class="comeco">
+            <a href="#" class="logo">
+                <img src="../imagens/logo.png" alt="logo" width="50px">
+            </a>
+
+            <nav class="navbar">
+                <a href="http://127.0.0.1:5500/IFSP-Connect/ifsp.html">Início</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Materiais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Informações
+                    Adicionais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Monitoramento</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/sobre.html">Sobre o Projeto</a>
+            </nav>
+        </section>
+
+    </header>
+    <main class="conteudo-principal">
+        <h2 class="titulo">Programação</h2>
+        <div class="texto-explicativo">
+
+            <p>A programação do circuito, escrita em C++ (linguagem padrão do Arduino), é centrada nos cálculos e
+                aproximações. A fórmula descrita na sessão de equações é reescrita, utilizando, para tal, a biblioteca
+                math.h. As variáveis utilizadas pelo código são declaradas de imediato e, logo após, dentro da função
+                "void setup", onde os comandos nela presente serão executados de imediato somente uma vez, as entradas e
+                saídas são definidas, além da taxa de transmissão (baud rate), definida em 9600.</p>
+            <div class="container-imagem1">
+                <img src="../imagens/programa2.jpeg">
+            </div>
+
+            <p>O sistema, então, entra no "void loop", onde os comandos aqui escritos serão repetidos indefinidamente. A
+                porta analógica de onde as informações chegam é lida constantemente para conseguir os valores mais
+                atuais de iluminância, e a fórmula de conversão é, então, escrita, em partes, no programa.</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa3.jpeg">
+            </div>
+
+            <p>Após isso, o sistema foca no acionamento do relé com uma lógica simples: caso a iluminância calculada for
+                menor que 100 lux, o resistor utilizado deverá ser o presente na entrada NO (normally opened,
+                normalmente aberta) e, portanto, um sinal digital deverá ser enviado para a saída que representa o relé,
+                definida anteriormente. A iluminância de corte, neste projeto, é de 100 lux, pois este foi o valor
+                utilizado para se calcular a resistência do resistor utilizado, porém é fortemente recomendado que use
+                uma condição condizente com os resistores utilizados. Além disso, caso não use um relé, esta parte do
+                código não é necessária.</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa4.jpeg">
+            </div>
+
+            <p>Finalmente, calcula-se a média dos valores a cada 3 segundos (o primeiro valor é desconsiderado por ter
+                apresentado um comportamento anômalo, muito provavelmente decorrente de ruído presente na inicialização
+                do Arduino) para ser enviada como parâmetro de calibragem para o site, juntamente da iluminância e do
+                resistor atual.</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa5.jpeg">
+            </div>
+
+            <p>Enquanto isso, no JavaScript conectado ao site, inicialmente é feito uma tentativa de conexão serial,
+                onde o site pede acesso à porta do dispositivo conectada ao Arduino, abrindo-a com a mesma taxa de
+                transmissão definida neste.</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa6.jpeg">
+            </div>
+
+            <p>Depois disso, caso a conexão tenha sido estabelecido com sucesso, um loop responsável pela leitura dos
+                dados que chegam à porta iniciará imediatamente. Este loop recebe o texto enviado pelo Arduino, separa-o
+                em linhas e separa cada informação uma da outra, utilizando a vírgula como um token de separação. Com
+                isto feito, as informações visíveis no site já podem ser atualizadas, e, caso o slider já estiver
+                definido, também atualiza a posição deste. Porém, como ele ainda não foi criado, também não será, por
+                enquanto, atualizado.</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa7.jpeg">
+            </div>
+
+            <p>Porém, perceba que, ao invés de atualizar a informação de iluminância com o próprio valor em lux do
+                momento exato em que foi medido, optou-se por usar uma média de 3 segundos, para que não haja uma
+                variação constante muito forte em prol do uso do slider. Neste caso, para que, quando houver uma
+                variação muito brusca de iluminância, os valores não fiquem desconexos, foi feita uma sessão específica
+                que diz que, nesta situação, os valores apresentados sejam exatamente os medidos no momento. Junto
+                disso, para adicionar um pouco de interatividade, há uma luz piscante acompanhada de um efeito sonoro
+                nestas ocasiões. Exemplo de um dos casos:</p>
+
+            <div class="container-imagem1">
+                <img src="../imagens/programa8.jpeg">
+            </div>
+
+            <p>Por fim, há um sistema de calibragem fora deste loop principal, que somente é ativado quando o usuário
+                clica em um botão especializado. Seu funcionamento é simples: um valor máximo e um valor mínimo são
+                definidos a partir da média atual de iluminância, e esta é definida como o valor atual. Os controles do
+                slider são travados para o usuário e, como descrito anteriormente, ele é atualizado a cada atualização
+                de medição.</p>
+
+            A<div class="container-imagem1">
+                <img src="../imagens/programa9.jpeg">
+            </div>
+
+            <p>Atente-se ao fato de que, efetivamente, a parte verdadeiramente importante para que a integração ocorra
+                de maneira satisfatória é a leitura da porta serial e a atualização dos dados mostrados no site. Fora
+                disso, as outras alterações feitas foram puramente focadas na experiência do usuário, não sendo
+                absolutamente necessárias para o projeto.</p>
+
+
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="bloco-rodape">
+            <h6>Em caso de dúvidas, entre em contato.</h6>
+            <a href="mailto:caio.vanine@aluno.ifsp.edu.br">caio.vanine@aluno.ifsp.edu.br</a>
+            <a href="mailto:castro.lopes@aluno.ifsp.du.br">castro.lopes@aluno.ifsp.du.br</a>
+            <a href="mailto:elizabeth.fonseca@aluno.ifsp.du.br">elizabeth.fonseca@aluno.ifsp.du.br</a>
+            <a href="mailto:martin.raul@aluno.ifsp.edu.br">martin.raul@aluno.ifsp.edu.br</a>
+            <a href="mailto:n.vanesio@aluno.ifsp.edu.br">n.vanesio@aluno.ifsp.edu.br</a>
+        </div>
+    </footer>
+</body>

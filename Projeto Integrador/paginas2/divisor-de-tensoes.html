@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="stylesheet" href="../css/css.css">
+    <link rel="icon" type="image/png" href="../imagens/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor de Iluminância</title>
+</head>
+
+<body>
+    <header class="header">
+        <section class="comeco">
+            <a href="#" class="logo">
+                <img src="../imagens/logo.png" alt="logo" width="50px">
+            </a>
+
+            <nav class="navbar">
+                <a href="http://127.0.0.1:5500/IFSP-Connect/ifsp.html">Início</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Materiais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Informações
+                    Adicionais</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/index.html">Monitoramento</a>
+                <a href="http://127.0.0.1:5500/IFSP-Connect/paginas/Projeto%20Integrador/sobre.html">Sobre o Projeto</a>
+            </nav>
+        </section>
+
+    </header>
+    <main class="conteudo-principal">
+        <h2 class="titulo">Divisor de Tensões</h2>
+        <div class="texto-explicativo">
+            <p>O divisor de tensão é um circuito formado pelo sensor LDR e pelos resistores de 1 kΩ e 3,3 kΩ. Ele
+                permite transformar a variação da luminosidade em uma variação de tensão elétrica. Essa tensão é enviada
+                ao Arduino, que interpreta os valores recebidos e utiliza essas informações para controlar o
+                funcionamento do sistema.</p>
+            <div class=container-imagem><img src="../imagens/resistores.jpeg"></div>
+            <h3>Mas como isso acontece?</h3>
+            <p>Precisaria primeiro explicar oque acontece com o LDR
+                O LDR é um componente que reage à luz. A sua resistência elétrica muda conforme a luminosidade do
+                ambiente.
+                Muita luz: a resistência do LDR diminui.
+                Pouca luz: a resistência do LDR aumenta.</p>
+            <div class=container-imagem><img src="../imagens/ldr.jpg"></div>
+            <p>Então ele se transforma em tensão elétrica da seguinte forma: A alimentação elétrica fornece uma tensão ao circuito, a corrente passa pelo conjunto de componentes.</p>
+            <p>Quando a luminosidade muda, a resistência do LDR também muda, essa mudança altera a distribuição da tensão entre os componentes. O ponto de ligação do divisor apresenta uma tensão que pode aumentar ou diminuir.O Arduino recebe essa tensão pela entrada analógica e faz a leitura.</p>
+            <p>A fórmula fundamental da tensão elétrica é dada por:</p>
+          <div class=container-imagem><img src="../imagens/anexo5.jpeg"></div>
+
+
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="bloco-rodape">
+            <h6>Em caso de dúvidas, entre em contato.</h6>
+            <a href="mailto:caio.vanine@aluno.ifsp.edu.br">caio.vanine@aluno.ifsp.edu.br</a>
+            <a href="mailto:castro.lopes@aluno.ifsp.du.br">castro.lopes@aluno.ifsp.du.br</a>
+            <a href="mailto:elizabeth.fonseca@aluno.ifsp.du.br">elizabeth.fonseca@aluno.ifsp.du.br</a>
+            <a href="mailto:martin.raul@aluno.ifsp.edu.br">martin.raul@aluno.ifsp.edu.br</a>
+            <a href="mailto:n.vanesio@aluno.ifsp.edu.br">n.vanesio@aluno.ifsp.edu.br</a>
+        </div>
+    </footer>
+</body>
